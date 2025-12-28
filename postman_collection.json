@@ -1,0 +1,1289 @@
+{
+	"info": {
+		"_postman_id": "online-store-api-collection",
+		"name": "Online Store API - Complete",
+		"description": "Complete API collection for Online Store with Categories, Products, Invoices, Orders, and Inventory Management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000/api/v1",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Categories",
+			"description": "Category management with parent/child hierarchy support",
+			"item": [
+				{
+					"name": "Get All Categories",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/categories",
+							"host": ["{{base_url}}"],
+							"path": ["categories"]
+						},
+						"description": "Get all categories with their parent and children relationships"
+					}
+				},
+				{
+					"name": "Get Single Category",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/categories/1",
+							"host": ["{{base_url}}"],
+							"path": ["categories", "1"]
+						}
+					}
+				},
+				{
+					"name": "Create Parent Category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Books\",\n    \"description\": \"Books and magazines\",\n    \"parent_id\": null\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/categories",
+							"host": ["{{base_url}}"],
+							"path": ["categories"]
+						},
+						"description": "Create a parent category (parent_id = null)"
+					}
+				},
+				{
+					"name": "Create Sub-Category (Child)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Smart Phones\",\n    \"description\": \"Smartphones and mobile devices\",\n    \"parent_id\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/categories",
+							"host": ["{{base_url}}"],
+							"path": ["categories"]
+						},
+						"description": "Create a child category with parent_id"
+					}
+				},
+				{
+					"name": "Update Category",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Category Name\",\n    \"description\": \"Updated description\",\n    \"parent_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/categories/1",
+							"host": ["{{base_url}}"],
+							"path": ["categories", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Category",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/categories/1",
+							"host": ["{{base_url}}"],
+							"path": ["categories", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Products",
+			"description": "Product management with inventory tracking",
+			"item": [
+				{
+					"name": "Get All Products",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/products",
+							"host": ["{{base_url}}"],
+							"path": ["products"]
+						}
+					}
+				},
+				{
+					"name": "Get Products by Category",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/products?category_id=5",
+							"host": ["{{base_url}}"],
+							"path": ["products"],
+							"query": [
+								{
+									"key": "category_id",
+									"value": "5"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Search Products",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/products?search=iphone",
+							"host": ["{{base_url}}"],
+							"path": ["products"],
+							"query": [
+								{
+									"key": "search",
+									"value": "iphone"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Active Products Only",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/products?is_active=1",
+							"host": ["{{base_url}}"],
+							"path": ["products"],
+							"query": [
+								{
+									"key": "is_active",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Single Product",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/products/1",
+							"host": ["{{base_url}}"],
+							"path": ["products", "1"]
+						}
+					}
+				},
+				{
+					"name": "Create Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Dell Laptop XPS 17\",\n    \"description\": \"Powerful laptop for professionals\",\n    \"price\": 1899.99,\n    \"amount\": 25,\n    \"unit\": \"piece\",\n    \"category_id\": 6,\n    \"image\": null,\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/products",
+							"host": ["{{base_url}}"],
+							"path": ["products"]
+						}
+					}
+				},
+				{
+					"name": "Update Product",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Product Name\",\n    \"price\": 1499.99,\n    \"amount\": 30,\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/products/1",
+							"host": ["{{base_url}}"],
+							"path": ["products", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Product",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/products/1",
+							"host": ["{{base_url}}"],
+							"path": ["products", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Orders",
+			"description": "Order management with automatic inventory deduction",
+			"item": [
+				{
+					"name": "Get All Orders",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/orders",
+							"host": ["{{base_url}}"],
+							"path": ["orders"]
+						},
+						"description": "Get all orders with pagination"
+					}
+				},
+				{
+					"name": "Get Orders by Status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/orders?status=pending",
+							"host": ["{{base_url}}"],
+							"path": ["orders"],
+							"query": [
+								{
+									"key": "status",
+									"value": "pending",
+									"description": "pending, processing, shipped, delivered, cancelled"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Search Orders by Customer",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/orders?search=mohammed",
+							"host": ["{{base_url}}"],
+							"path": ["orders"],
+							"query": [
+								{
+									"key": "search",
+									"value": "mohammed",
+									"description": "Search by name, email, or phone"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Single Order",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/orders/1",
+							"host": ["{{base_url}}"],
+							"path": ["orders", "1"]
+						}
+					}
+				},
+				{
+					"name": "Create Order (Single Product)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customer_name\": \"Mohammed Ali\",\n    \"customer_email\": \"mohammed@example.com\",\n    \"customer_phone\": \"+963912345678\",\n    \"customer_address\": \"Damascus, Mazzeh Street 15\",\n    \"notes\": \"Please deliver between 2-4 PM\",\n    \"items\": [\n        {\n            \"product_id\": 1,\n            \"quantity\": 2\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders",
+							"host": ["{{base_url}}"],
+							"path": ["orders"]
+						},
+						"description": "Create order with automatic inventory deduction"
+					}
+				},
+				{
+					"name": "Create Order (Multiple Products)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customer_name\": \"Sara Ahmed\",\n    \"customer_email\": \"sara@example.com\",\n    \"customer_phone\": \"+963933333333\",\n    \"customer_address\": \"Aleppo, Al-Aziziyah District\",\n    \"notes\": \"Gift wrapping required\",\n    \"items\": [\n        {\n            \"product_id\": 1,\n            \"quantity\": 1\n        },\n        {\n            \"product_id\": 5,\n            \"quantity\": 3\n        },\n        {\n            \"product_id\": 6,\n            \"quantity\": 2\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders",
+							"host": ["{{base_url}}"],
+							"path": ["orders"]
+						}
+					}
+				},
+				{
+					"name": "Update Order Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"processing\",\n    \"notes\": \"Order is being prepared\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders/1",
+							"host": ["{{base_url}}"],
+							"path": ["orders", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Order to Shipped",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"shipped\",\n    \"notes\": \"Order shipped with tracking #12345\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders/1",
+							"host": ["{{base_url}}"],
+							"path": ["orders", "1"]
+						}
+					}
+				},
+				{
+					"name": "Cancel Order (Restore Inventory)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/orders/1/cancel",
+							"host": ["{{base_url}}"],
+							"path": ["orders", "1", "cancel"]
+						},
+						"description": "Cancel order and automatically restore inventory"
+					}
+				},
+				{
+					"name": "Delete Order",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/orders/1",
+							"host": ["{{base_url}}"],
+							"path": ["orders", "1"]
+						},
+						"description": "Only cancelled or delivered orders can be deleted"
+					}
+				}
+			]
+		},
+		{
+			"name": "Inventory",
+			"description": "Inventory tracking and management",
+			"item": [
+				{
+					"name": "Get All Inventory Transactions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventories",
+							"host": ["{{base_url}}"],
+							"path": ["inventories"]
+						}
+					}
+				},
+				{
+					"name": "Get Inventory by Product",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventories?product_id=1",
+							"host": ["{{base_url}}"],
+							"path": ["inventories"],
+							"query": [
+								{
+									"key": "product_id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Inventory IN Transactions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventories?type=in",
+							"host": ["{{base_url}}"],
+							"path": ["inventories"],
+							"query": [
+								{
+									"key": "type",
+									"value": "in"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Inventory OUT Transactions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventories?type=out",
+							"host": ["{{base_url}}"],
+							"path": ["inventories"],
+							"query": [
+								{
+									"key": "type",
+									"value": "out"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Inventory by Date Range",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventories?from_date=2025-12-01&to_date=2025-12-31",
+							"host": ["{{base_url}}"],
+							"path": ["inventories"],
+							"query": [
+								{
+									"key": "from_date",
+									"value": "2025-12-01"
+								},
+								{
+									"key": "to_date",
+									"value": "2025-12-31"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Add Stock (IN)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"product_id\": 1,\n    \"quantity\": 100,\n    \"type\": \"in\",\n    \"reference_type\": \"purchase\",\n    \"notes\": \"New shipment from supplier - Invoice #INV-2025-001\",\n    \"transaction_date\": \"2025-12-28\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/inventories",
+							"host": ["{{base_url}}"],
+							"path": ["inventories"]
+						},
+						"description": "Add inventory (purchase, return, adjustment)"
+					}
+				},
+				{
+					"name": "Remove Stock (OUT) - Damage",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"product_id\": 1,\n    \"quantity\": 5,\n    \"type\": \"out\",\n    \"reference_type\": \"damage\",\n    \"notes\": \"Damaged products removed from inventory\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/inventories",
+							"host": ["{{base_url}}"],
+							"path": ["inventories"]
+						}
+					}
+				},
+				{
+					"name": "Initial Stock Setup",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"product_id\": 2,\n    \"quantity\": 500,\n    \"type\": \"in\",\n    \"reference_type\": \"initial_stock\",\n    \"notes\": \"Initial inventory setup\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/inventories",
+							"host": ["{{base_url}}"],
+							"path": ["inventories"]
+						}
+					}
+				},
+				{
+					"name": "Product Inventory Report",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventory/product/1",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "product", "1"]
+						},
+						"description": "Get detailed inventory report for a specific product"
+					}
+				},
+				{
+					"name": "Inventory Summary (All Products)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventory/summary",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "summary"]
+						},
+						"description": "Get inventory summary for all products with stock value"
+					}
+				},
+				{
+					"name": "Low Stock Alert",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventory/low-stock?threshold=20",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "low-stock"],
+							"query": [
+								{
+									"key": "threshold",
+									"value": "20",
+									"description": "Alert threshold (default: 10)"
+								}
+							]
+						},
+						"description": "Get products with low stock"
+					}
+				},
+				{
+					"name": "Update Inventory Notes",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"notes\": \"Updated notes - verified by warehouse manager\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/inventories/1",
+							"host": ["{{base_url}}"],
+							"path": ["inventories", "1"]
+						},
+						"description": "Only notes can be updated to maintain audit trail"
+					}
+				}
+			]
+		},
+		{
+			"name": "Invoices",
+			"description": "Invoice management (legacy system)",
+			"item": [
+				{
+					"name": "Get All Invoices",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/invoices",
+							"host": ["{{base_url}}"],
+							"path": ["invoices"]
+						}
+					}
+				},
+				{
+					"name": "Filter Invoices by Status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/invoices?status=pending",
+							"host": ["{{base_url}}"],
+							"path": ["invoices"],
+							"query": [
+								{
+									"key": "status",
+									"value": "pending"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Filter Invoices by Date",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/invoices?date_from=2025-01-01&date_to=2025-12-31",
+							"host": ["{{base_url}}"],
+							"path": ["invoices"],
+							"query": [
+								{
+									"key": "date_from",
+									"value": "2025-01-01"
+								},
+								{
+									"key": "date_to",
+									"value": "2025-12-31"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Search Invoices",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/invoices?search=john",
+							"host": ["{{base_url}}"],
+							"path": ["invoices"],
+							"query": [
+								{
+									"key": "search",
+									"value": "john"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Single Invoice",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/invoices/1",
+							"host": ["{{base_url}}"],
+							"path": ["invoices", "1"]
+						}
+					}
+				},
+				{
+					"name": "Create Invoice",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customer_name\": \"John Doe\",\n    \"customer_phone\": \"+1234567890\",\n    \"customer_address\": \"123 Main St, City, Country\",\n    \"notes\": \"Please deliver before 5 PM\",\n    \"status\": \"pending\",\n    \"invoice_date\": \"2025-12-28\",\n    \"items\": [\n        {\n            \"product_id\": 1,\n            \"quantity\": 2\n        },\n        {\n            \"product_id\": 6,\n            \"quantity\": 1\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/invoices",
+							"host": ["{{base_url}}"],
+							"path": ["invoices"]
+						}
+					}
+				},
+				{
+					"name": "Update Invoice Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"confirmed\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/invoices/1",
+							"host": ["{{base_url}}"],
+							"path": ["invoices", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Invoice Details",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customer_name\": \"John Smith\",\n    \"customer_phone\": \"+9876543210\",\n    \"customer_address\": \"456 Oak Ave, Town, Country\",\n    \"notes\": \"Updated delivery instructions\",\n    \"status\": \"completed\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/invoices/1",
+							"host": ["{{base_url}}"],
+							"path": ["invoices", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Invoice",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/invoices/1",
+							"host": ["{{base_url}}"],
+							"path": ["invoices", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Complete Workflows",
+			"description": "Common workflow scenarios",
+			"item": [
+				{
+					"name": "Workflow 1 - Setup New Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Sony PlayStation 5\",\n    \"description\": \"Next-gen gaming console\",\n    \"price\": 499.99,\n    \"amount\": 0,\n    \"unit\": \"piece\",\n    \"category_id\": 1,\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/products",
+							"host": ["{{base_url}}"],
+							"path": ["products"]
+						},
+						"description": "Step 1: Create product with 0 stock"
+					}
+				},
+				{
+					"name": "Workflow 2 - Add Initial Stock",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"product_id\": 25,\n    \"quantity\": 50,\n    \"type\": \"in\",\n    \"reference_type\": \"initial_stock\",\n    \"notes\": \"Initial inventory from supplier\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/inventories",
+							"host": ["{{base_url}}"],
+							"path": ["inventories"]
+						},
+						"description": "Step 2: Add initial inventory"
+					}
+				},
+				{
+					"name": "Workflow 3 - Create Customer Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customer_name\": \"Ahmad Hassan\",\n    \"customer_email\": \"ahmad@example.com\",\n    \"customer_phone\": \"+963944444444\",\n    \"customer_address\": \"Homs, Al-Hamra District\",\n    \"notes\": \"Please call before delivery\",\n    \"items\": [\n        {\n            \"product_id\": 25,\n            \"quantity\": 2\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders",
+							"host": ["{{base_url}}"],
+							"path": ["orders"]
+						},
+						"description": "Step 3: Customer places order (auto deduct inventory)"
+					}
+				},
+				{
+					"name": "Workflow 4 - Check Inventory After Order",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventory/product/25",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "product", "25"]
+						},
+						"description": "Step 4: Verify inventory was deducted"
+					}
+				},
+				{
+					"name": "Workflow 5 - Process Order",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"processing\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders/2",
+							"host": ["{{base_url}}"],
+							"path": ["orders", "2"]
+						},
+						"description": "Step 5: Mark order as processing"
+					}
+				},
+				{
+					"name": "Workflow 6 - Ship Order",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"shipped\",\n    \"notes\": \"Shipped via DHL - Tracking: 1234567890\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders/2",
+							"host": ["{{base_url}}"],
+							"path": ["orders", "2"]
+						},
+						"description": "Step 6: Mark order as shipped"
+					}
+				},
+				{
+					"name": "Workflow 7 - Complete Order",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"delivered\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders/2",
+							"host": ["{{base_url}}"],
+							"path": ["orders", "2"]
+						},
+						"description": "Step 7: Mark order as delivered"
+					}
+				},
+				{
+					"name": "Workflow 8 - Check Low Stock",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventory/low-stock?threshold=50",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "low-stock"],
+							"query": [
+								{
+									"key": "threshold",
+									"value": "50"
+								}
+							]
+						},
+						"description": "Step 8: Check which products need restocking"
+					}
+				},
+				{
+					"name": "Workflow 9 - Restock Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"product_id\": 25,\n    \"quantity\": 100,\n    \"type\": \"in\",\n    \"reference_type\": \"purchase\",\n    \"notes\": \"Restock order - PO#2025-002\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/inventories",
+							"host": ["{{base_url}}"],
+							"path": ["inventories"]
+						},
+						"description": "Step 9: Add more stock"
+					}
+				},
+				{
+					"name": "Workflow 10 - View Full Inventory Report",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventory/summary",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "summary"]
+						},
+						"description": "Step 10: View complete inventory summary"
+					}
+				}
+			]
+		}
+	]
+}
